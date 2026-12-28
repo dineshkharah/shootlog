@@ -3,6 +3,7 @@ import TopBar from '../components/TopBar.jsx'
 import Icon from '../components/Icon.jsx'
 import { useBookings } from '../store.jsx'
 import { emptyChecklist, makeBooking } from '../lib/booking.js'
+import { makeSampleBookings } from '../lib/sample.js'
 import { bookingsToCsv } from '../lib/csv.js'
 import { downloadFile } from '../lib/download.js'
 import { todayStr } from '../lib/format.js'
@@ -11,6 +12,7 @@ export default function Settings() {
   const { bookings, replaceAll } = useBookings()
   const fileInput = useRef(null)
   const [flash, setFlash] = useState(null)
+  const [confirmClear, setConfirmClear] = useState(false)
 
   function say(text, bad = false) {
     setFlash({ text, bad })
@@ -35,6 +37,18 @@ export default function Settings() {
     }
     downloadFile(`shootlog_bookings_${todayStr()}.csv`, bookingsToCsv(bookings), 'text/csv')
     say('Saved the spreadsheet file.')
+  }
+
+  function loadSamples() {
+    const samples = makeSampleBookings()
+    replaceAll(samples)
+    say(`Added ${samples.length} made up bookings to play with.`)
+  }
+
+  function clearAll() {
+    replaceAll([])
+    setConfirmClear(false)
+    say('Cleared. The app is empty again.')
   }
 
   function pickFile() {
@@ -111,6 +125,47 @@ export default function Settings() {
           </span>
           <Icon name="right" size={18} />
         </button>
+      </div>
+
+      <div className="card">
+        <div className="card-title">This device</div>
+        {bookings.length === 0 ? (
+          <button className="setting-row" onClick={loadSamples}>
+            <span className="mark">
+              <Icon name="plus" size={20} />
+            </span>
+            <span className="what">
+              <div className="title">Load example bookings</div>
+              <div className="sub">Eight made up shoots, so you can see how it all looks</div>
+            </span>
+            <Icon name="right" size={18} />
+          </button>
+        ) : confirmClear ? (
+          <>
+            <p className="hint" style={{ margin: '0 0 12px' }}>
+              This wipes all {bookings.length} bookings from this browser. Save a backup first if you want them back.
+            </p>
+            <div className="btn-row" style={{ marginTop: 0 }}>
+              <button className="btn btn-block" onClick={() => setConfirmClear(false)}>
+                Keep them
+              </button>
+              <button className="btn btn-block btn-danger" onClick={clearAll}>
+                Clear everything
+              </button>
+            </div>
+          </>
+        ) : (
+          <button className="setting-row" onClick={() => setConfirmClear(true)}>
+            <span className="mark">
+              <Icon name="trash" size={20} />
+            </span>
+            <span className="what">
+              <div className="title">Start fresh</div>
+              <div className="sub">Removes all {bookings.length} bookings from this browser</div>
+            </span>
+            <Icon name="right" size={18} />
+          </button>
+        )}
       </div>
 
       {flash && <div className={'flash' + (flash.bad ? ' bad' : '')}>{flash.text}</div>}

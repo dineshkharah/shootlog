@@ -523,3 +523,180 @@ select.input {
   margin-top: 26px;
   text-align: center;
 }
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.dot.upcoming {
+  background: var(--dot-upcoming);
+}
+
+.dot.enquiry {
+  background: transparent;
+  border: 1.6px solid var(--dot-enquiry);
+}
+
+.dot.unpaid {
+  background: var(--dot-unpaid);
+}
+
+.dot.paid {
+  background: var(--dot-paid);
+}
+
+.dot.cancelled {
+  background: var(--dot-cancelled);
+  opacity: 0.4;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  transition: transform 0.08s;
+}
+
+.booking-row:active {
+  transform: scale(0.99);
+}
+
+.booking-row.today {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.booking-row .main {
+  flex: 1;
+  min-width: 0;
+}
+
+.booking-row .name {
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.booking-row .name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.booking-row .meta {
+  font-size: 13px;
+  color: var(--text-soft);
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.booking-row .side {
+  text-align: right;
+  flex: none;
+}
+
+.booking-row .amount {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.booking-row .tag {
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-top: 3px;
+}
+
+.booking-row .tag.red {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.booking-row .tag.accent {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.search-box {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 13px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.search-box .input {
+  padding-left: 42px;
+}
+
+.filter-btn {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  color: var(--text-soft);
+  position: relative;
+}
+
+.filter-btn.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.filter-btn .count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+}
+
+.list-count {
+  font-size: 13px;
+  color: var(--text-faint);
+  margin: 2px 2px 12px;
+}

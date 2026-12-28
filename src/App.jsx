@@ -1,4 +1,5 @@
 import { HashRouter, Routes, Route } from 'react-router-dom'
+import { BookingsProvider } from './store.jsx'
 import BottomNav from './components/BottomNav.jsx'
 import Home from './pages/Home.jsx'
 import Bookings from './pages/Bookings.jsx'
@@ -10,19 +11,21 @@ import Settings from './pages/Settings.jsx'
 
 export default function App() {
   return (
-    <HashRouter>
-      <div className="app">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/bookings" element={<Bookings />} />
-          <Route path="/new" element={<NewBooking />} />
-          <Route path="/booking/:id" element={<BookingDetail />} />
-          <Route path="/money" element={<Money />} />
-          <Route path="/learnings" element={<Learnings />} />
-          <Route path="/settings" element={<Settings />} />
-        </Routes>
-        <BottomNav />
-      </div>
-    </HashRouter>
+    <BookingsProvider>
+      <HashRouter>
+        <div className="app">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/bookings" element={<Bookings />} />
+            <Route path="/new" element={<NewBooking />} />
+            <Route path="/booking/:id" element={<BookingDetail />} />
+            <Route path="/money" element={<Money />} />
+            <Route path="/learnings" element={<Learnings />} />
+            <Route path="/settings" element={<Settings />} />
+          </Routes>
+          <BottomNav />
+        </div>
+      </HashRouter>
+    </BookingsProvider>
   )
 }

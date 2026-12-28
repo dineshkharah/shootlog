@@ -92,6 +92,7 @@ a {
   justify-content: space-between;
   gap: 12px;
   padding: 22px 18px 14px;
+  margin: 0 -18px;
   position: sticky;
   top: 0;
   z-index: 20;

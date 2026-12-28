@@ -33,16 +33,16 @@ export default function BookingRow({ booking, today, show = 'date' }) {
       className={'booking-row' + (isToday && show === 'countdown' ? ' today' : '')}
     >
       <span className={'dot ' + state} />
-      <span className="main">
-        <span className="name">
+      <div className="main">
+        <div className="name">
           <span>{booking.brideName || 'Untitled'}</span>
-        </span>
+        </div>
         <div className="meta">{meta || 'No details yet'}</div>
-      </span>
-      <span className="side">
+      </div>
+      <div className="side">
         <div className="amount">{rupees(totalOf(booking))}</div>
         <div className={tagClass}>{tag}</div>
-      </span>
+      </div>
     </Link>
   )
 }

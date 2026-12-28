@@ -348,3 +348,178 @@ select.input {
 .total-line .amount {
   font-size: 20px;
 }
+
+.card + .card,
+.card-stack > * + * {
+  margin-top: 14px;
+}
+
+.card-title {
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 12px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pill.good {
+  color: var(--dot-paid);
+  background: #eaf4ef;
+}
+
+.pill.warn {
+  color: #9a6a12;
+  background: #fbf1dd;
+}
+
+.pill.bad {
+  color: var(--danger);
+  background: #fbeae7;
+}
+
+.kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--surface-soft);
+}
+
+.kv:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.kv:first-child {
+  padding-top: 0;
+}
+
+.kv .k {
+  font-size: 14px;
+  color: var(--text-soft);
+  flex: none;
+}
+
+.kv .v {
+  text-align: right;
+  font-weight: 550;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.kv .v.muted {
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+.kv .v.red {
+  color: var(--danger);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 11px 0;
+  text-align: left;
+}
+
+.checkbox {
+  width: 27px;
+  height: 27px;
+  flex: none;
+  border-radius: 9px;
+  border: 1.8px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  color: transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.checkbox.on {
+  background: var(--dot-paid);
+  border-color: var(--dot-paid);
+  color: #fff;
+}
+
+.check.done .check-label {
+  color: var(--text-faint);
+}
+
+.check-label {
+  font-size: 15px;
+}
+
+.check-count {
+  font-size: 12.5px;
+  color: var(--text-faint);
+  font-weight: 600;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-head .card-title {
+  margin-bottom: 0;
+}
+
+.detail-hero {
+  padding: 2px 2px 18px;
+}
+
+.detail-hero .name {
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.detail-hero .when {
+  color: var(--text-soft);
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.detail-hero .tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.paid-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: #eaf4ef;
+  color: #2f7a56;
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+.danger-zone {
+  margin-top: 26px;
+  text-align: center;
+}

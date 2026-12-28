@@ -1,8 +1,28 @@
+import { HashRouter, Routes, Route } from 'react-router-dom'
+import BottomNav from './components/BottomNav.jsx'
+import Home from './pages/Home.jsx'
+import Bookings from './pages/Bookings.jsx'
+import NewBooking from './pages/NewBooking.jsx'
+import BookingDetail from './pages/BookingDetail.jsx'
+import Money from './pages/Money.jsx'
+import Learnings from './pages/Learnings.jsx'
+import Settings from './pages/Settings.jsx'
+
 export default function App() {
   return (
-    <div className="app">
-      <h1>ShootLog</h1>
-      <p>Setting up.</p>
-    </div>
+    <HashRouter>
+      <div className="app">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/bookings" element={<Bookings />} />
+          <Route path="/new" element={<NewBooking />} />
+          <Route path="/booking/:id" element={<BookingDetail />} />
+          <Route path="/money" element={<Money />} />
+          <Route path="/learnings" element={<Learnings />} />
+          <Route path="/settings" element={<Settings />} />
+        </Routes>
+        <BottomNav />
+      </div>
+    </HashRouter>
   )
 }

@@ -1057,3 +1057,72 @@ select.input {
   line-height: 1.5;
   white-space: pre-wrap;
 }
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--surface-soft);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.setting-row:first-child {
+  padding-top: 0;
+}
+
+.setting-row .mark {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.setting-row .what {
+  flex: 1;
+  min-width: 0;
+}
+
+.setting-row .what .title {
+  font-weight: 600;
+  font-size: 15.5px;
+}
+
+.setting-row .what .sub {
+  font-size: 12.5px;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
+.flash {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 550;
+  background: #eaf4ef;
+  color: #2f7a56;
+}
+
+.flash.bad {
+  background: #fbeae7;
+  color: var(--danger);
+}
+
+.about {
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 12.5px;
+  margin-top: 28px;
+  line-height: 1.6;
+}

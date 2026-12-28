@@ -6,7 +6,7 @@ export default function TopBar({ title, sub, back = false, right = null }) {
   return (
     <div className="topbar">
       {back && (
-        <button className="icon-btn" onClick={() => navigate(-1)} aria-label="Go back">
+        <button type="button" className="icon-btn" onClick={() => navigate(-1)} aria-label="Go back">
           <Icon name="back" />
         </button>
       )}

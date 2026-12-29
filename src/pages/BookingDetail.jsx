@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import TopBar from '../components/TopBar.jsx'
 import Icon from '../components/Icon.jsx'
 import SuggestInput from '../components/SuggestInput.jsx'
+import Confirm from '../components/Confirm.jsx'
 import { useBookings } from '../store.jsx'
 import {
   CHECKLIST,
@@ -29,6 +30,7 @@ export default function BookingDetail() {
   const { bookings, updateBooking, removeBooking } = useBookings()
   const [editing, setEditing] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [confirmPaid, setConfirmPaid] = useState(false)
 
   const booking = bookings.find((b) => b.id === id)
 
@@ -60,6 +62,7 @@ export default function BookingDetail() {
   }
 
   function markPaid() {
+    setConfirmPaid(false)
     set({
       received: total,
       payStatus: 'Paid',
@@ -257,7 +260,11 @@ export default function BookingDetail() {
           <span>Paid in full</span>
         </div>
       ) : (
-        <button className="btn btn-primary btn-block" style={{ marginTop: 14 }} onClick={markPaid}>
+        <button
+          className="btn btn-primary btn-block"
+          style={{ marginTop: 14 }}
+          onClick={() => setConfirmPaid(true)}
+        >
           Mark as paid {total > 0 ? `· ${rupees(balance)}` : ''}
         </button>
       )}
@@ -318,6 +325,27 @@ export default function BookingDetail() {
           />
         </div>
       </div>
+
+      <Confirm
+        open={confirmPaid}
+        title="Mark as paid?"
+        confirmLabel="Yes, paid"
+        onCancel={() => setConfirmPaid(false)}
+        onConfirm={markPaid}
+        body={
+          <>
+            <div>
+              This records the full amount as received from{' '}
+              {booking.artist || 'the artist'} for {booking.brideName || 'this booking'}, and sets
+              the booking to Paid.
+            </div>
+            <div className="amount-line">
+              <span>Recording</span>
+              <span className="big">{rupees(balance)}</span>
+            </div>
+          </>
+        }
+      />
 
       <div className="danger-zone">
         {confirmDelete ? (

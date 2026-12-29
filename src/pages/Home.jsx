@@ -1,14 +1,17 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
+import { useAccount } from '../components/AuthGate.jsx'
 import MonthCalendar from '../components/MonthCalendar.jsx'
 import BookingRow from '../components/BookingRow.jsx'
 import { useBookings } from '../store.jsx'
 import { balanceOf, needsPayment, num } from '../lib/booking.js'
 import { MONTHS_SHORT, formatDate, monthKey, rupees, todayStr } from '../lib/format.js'
+import { firstName } from '../lib/account.js'
 
 export default function Home() {
   const { bookings, prefs } = useBookings()
+  const first = firstName(useAccount())
   const navigate = useNavigate()
   const today = todayStr()
   const thisMonth = monthKey(today)
@@ -60,7 +63,7 @@ export default function Home() {
       <div className="topbar">
         <div style={{ flex: 1 }}>
           <h1>ShootLog</h1>
-          <div className="sub">{formatDate(today)}</div>
+          <div className="sub">{first ? `Hi ${first} \u00b7 ${formatDate(today)}` : formatDate(today)}</div>
         </div>
         <Link to="/settings" className="icon-btn" aria-label="Settings">
           <Icon name="settings" size={21} />

@@ -67,22 +67,26 @@ export default function Home() {
         </Link>
       </div>
 
-      {!prefs.hideMoney && (
-      <div className="money-strip">
-        <div className="cell">
-          <div className="value">{rupees(summary.earned)}</div>
-          <div className="label">Earned in {monthLabel}</div>
-        </div>
-        <div className="cell">
-          <div className={'value' + (summary.pending > 0 ? ' red' : '')}>{rupees(summary.pending)}</div>
-          <div className="label">Pending</div>
-        </div>
+      <div className={'money-strip' + (prefs.hideMoney ? ' alone' : '')}>
+        {!prefs.hideMoney && (
+          <>
+            <div className="cell">
+              <div className="value">{rupees(summary.earned)}</div>
+              <div className="label">Earned in {monthLabel}</div>
+            </div>
+            <div className="cell">
+              <div className={'value' + (summary.pending > 0 ? ' red' : '')}>
+                {rupees(summary.pending)}
+              </div>
+              <div className="label">Pending</div>
+            </div>
+          </>
+        )}
         <div className="cell">
           <div className="value">{summary.shoots}</div>
           <div className="label">Shoots in {monthLabel}</div>
         </div>
       </div>
-      )}
 
       <MonthCalendar bookings={bookings} selected={selected} onSelect={setSelected} />
 

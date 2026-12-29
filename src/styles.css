@@ -1268,3 +1268,7 @@ select.input {
 .switch.on .knob {
   transform: translateX(21px);
 }
+
+.money-strip.alone {
+  grid-template-columns: 1fr;
+}

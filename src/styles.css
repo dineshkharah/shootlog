@@ -114,15 +114,21 @@ a {
 .icon-btn {
   width: 42px;
   height: 42px;
-  border-radius: 50%;
+  border-radius: 14px;
   display: grid;
   place-items: center;
   color: var(--text-soft);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(60, 45, 30, 0.04);
   flex: none;
+  transition: background 0.15s, color 0.15s, transform 0.08s;
 }
 
 .icon-btn:active {
   background: var(--surface-soft);
+  color: var(--text);
+  transform: scale(0.94);
 }
 
 .card {
@@ -804,11 +810,8 @@ select.input {
 .cal-day {
   aspect-ratio: 1 / 1;
   border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
+  display: grid;
+  place-items: center;
   font-size: 14.5px;
   color: var(--text);
   position: relative;
@@ -844,8 +847,13 @@ select.input {
 }
 
 .cal-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 3px;
   height: 7px;
 }

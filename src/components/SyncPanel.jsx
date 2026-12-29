@@ -108,6 +108,10 @@ export default function SyncPanel() {
         <span className="v">{user.email}</span>
       </div>
       <div className="kv">
+        <span className="k">Keeps itself in step</span>
+        <span className="v">On open, on change, on return</span>
+      </div>
+      <div className="kv">
         <span className="k">Last synced</span>
         <span className={'v' + (store.syncState.lastSyncedAt ? '' : ' muted')}>
           {store.syncState.lastSyncedAt
@@ -122,15 +126,27 @@ export default function SyncPanel() {
         </p>
       )}
 
-      <div className="btn-row">
-        <button className="btn btn-block btn-primary" onClick={syncClicked} disabled={busy}>
+      {store.syncState.error && (
+        <button
+          type="button"
+          className="btn btn-block btn-primary"
+          onClick={syncClicked}
+          disabled={busy}
+          style={{ marginBottom: 10 }}
+        >
           <Icon name="sync" size={18} />
-          Sync now
+          Try again
         </button>
-        <button className="btn btn-block" onClick={() => setConfirmOut(true)} disabled={busy}>
-          Sign out
-        </button>
-      </div>
+      )}
+
+      <button
+        type="button"
+        className="btn btn-block"
+        onClick={() => setConfirmOut(true)}
+        disabled={busy}
+      >
+        Sign out
+      </button>
 
       {note && (
         <div className={'flash' + (note.bad ? ' bad' : '')} style={{ marginTop: 14 }}>

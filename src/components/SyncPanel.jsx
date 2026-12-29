@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Icon from './Icon.jsx'
+import Confirm from './Confirm.jsx'
 import { useAccount } from './AuthGate.jsx'
 import { useBookings } from '../store.jsx'
 import { supabase, syncReady } from '../lib/supabase.js'
@@ -12,6 +13,7 @@ export default function SyncPanel() {
   const user = useAccount()
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState(null)
+  const [confirmOut, setConfirmOut] = useState(false)
 
   if (!syncReady || !user) {
     return (
@@ -28,6 +30,7 @@ export default function SyncPanel() {
   const name = accountName(user)
 
   async function signOut() {
+    setConfirmOut(false)
     await supabase.auth.signOut()
   }
 
@@ -90,7 +93,7 @@ export default function SyncPanel() {
           <Icon name="download" size={18} />
           Sync now
         </button>
-        <button className="btn btn-block" onClick={signOut} disabled={busy}>
+        <button className="btn btn-block" onClick={() => setConfirmOut(true)} disabled={busy}>
           Sign out
         </button>
       </div>
@@ -100,6 +103,20 @@ export default function SyncPanel() {
           {note.text}
         </div>
       )}
+
+      <Confirm
+        open={confirmOut}
+        title="Sign out?"
+        body={
+          <p style={{ margin: 0 }}>
+            Your bookings stay on this device. They stop syncing until you sign in again, and the
+            app will ask you to sign in next time you open it.
+          </p>
+        }
+        confirmLabel="Sign out"
+        onConfirm={signOut}
+        onCancel={() => setConfirmOut(false)}
+      />
     </div>
   )
 }

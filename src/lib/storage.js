@@ -1,21 +1,52 @@
-const KEY = 'shootlog.bookings.v1'
+const BOOKINGS_KEY = 'shootlog.bookings.v1'
+const TOMBSTONE_KEY = 'shootlog.deleted.v1'
+const SYNC_KEY = 'shootlog.sync.v1'
 
-export function loadBookings() {
+function readJson(key, fallback) {
   try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return []
+    const raw = localStorage.getItem(key)
+    if (!raw) return fallback
     const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed : []
+    return parsed === null || parsed === undefined ? fallback : parsed
   } catch {
-    return []
+    return fallback
   }
 }
 
-export function saveBookings(bookings) {
+function writeJson(key, value) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(bookings))
+    localStorage.setItem(key, JSON.stringify(value))
     return true
   } catch {
     return false
   }
+}
+
+export function loadBookings() {
+  const list = readJson(BOOKINGS_KEY, [])
+  if (!Array.isArray(list)) return []
+  const now = new Date().toISOString()
+  return list.map((booking) => (booking.updatedAt ? booking : { ...booking, updatedAt: now }))
+}
+
+export function saveBookings(bookings) {
+  return writeJson(BOOKINGS_KEY, bookings)
+}
+
+export function loadTombstones() {
+  const list = readJson(TOMBSTONE_KEY, [])
+  return Array.isArray(list) ? list : []
+}
+
+export function saveTombstones(tombstones) {
+  return writeJson(TOMBSTONE_KEY, tombstones)
+}
+
+export function loadSyncMeta() {
+  const meta = readJson(SYNC_KEY, {})
+  return meta && typeof meta === 'object' ? meta : {}
+}
+
+export function saveSyncMeta(meta) {
+  return writeJson(SYNC_KEY, meta)
 }

@@ -29,6 +29,7 @@ export function makeBooking(values = {}) {
   return {
     id: newId(),
     createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
     brideName: '',
     artist: '',
     eventType: 'Wedding',

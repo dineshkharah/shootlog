@@ -10,7 +10,7 @@ import { areaForVenue, areaNames, artistNames, venueNames } from '../lib/suggest
 export default function NewBooking() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const { addBooking, bookings } = useBookings()
+  const { addBooking, bookings, prefs } = useBookings()
 
   const [form, setForm] = useState({
     brideName: '',
@@ -166,18 +166,20 @@ export default function NewBooking() {
         </div>
       </div>
 
-      <div className="field">
-        <span className="field-label">Money</span>
-        <div className="row-3">
-          <MoneyInput label="Fee" value={form.fee} onChange={(v) => set('fee', v)} />
-          <MoneyInput label="Travel" value={form.travel} onChange={(v) => set('travel', v)} />
-          <MoneyInput label="Food" value={form.food} onChange={(v) => set('food', v)} />
+      {!prefs.hideMoney && (
+        <div className="field">
+          <span className="field-label">Money</span>
+          <div className="row-3">
+            <MoneyInput label="Fee" value={form.fee} onChange={(v) => set('fee', v)} />
+            <MoneyInput label="Travel" value={form.travel} onChange={(v) => set('travel', v)} />
+            <MoneyInput label="Food" value={form.food} onChange={(v) => set('food', v)} />
+          </div>
+          <div className="total-line">
+            <span>Total</span>
+            <span className="amount">{rupees(total)}</span>
+          </div>
         </div>
-        <div className="total-line">
-          <span>Total</span>
-          <span className="amount">{rupees(total)}</span>
-        </div>
-      </div>
+      )}
 
       <div className="btn-row">
         <button type="button" className="btn" onClick={() => navigate(-1)}>

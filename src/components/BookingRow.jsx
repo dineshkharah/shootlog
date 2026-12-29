@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
+import { useBookings } from '../store.jsx'
 import { balanceOf, dotState, eventLabel, totalOf } from '../lib/booking.js'
 import { countdown, formatDate, formatTime, rupees } from '../lib/format.js'
 
 export default function BookingRow({ booking, today, show = 'date' }) {
+  const { prefs } = useBookings()
+  const hideMoney = prefs.hideMoney
   const state = dotState(booking, today)
   const balance = balanceOf(booking)
   const isToday = booking.date === today
@@ -22,7 +25,7 @@ export default function BookingRow({ booking, today, show = 'date' }) {
   if (show === 'countdown') {
     tag = isToday ? 'Today' : countdown(booking.date, today)
     tagClass = 'tag accent'
-  } else if (balance > 0 && booking.status !== 'Cancelled' && booking.date < today) {
+  } else if (!hideMoney && balance > 0 && booking.status !== 'Cancelled' && booking.date < today) {
     tag = rupees(balance) + ' due'
     tagClass = 'tag red'
   }
@@ -40,8 +43,10 @@ export default function BookingRow({ booking, today, show = 'date' }) {
         <div className="meta">{meta || 'No details yet'}</div>
       </div>
       <div className="side">
-        <div className="amount">{rupees(totalOf(booking))}</div>
-        <div className={tagClass}>{tag}</div>
+        {!hideMoney && <div className="amount">{rupees(totalOf(booking))}</div>}
+        <div className={tagClass} style={hideMoney ? { marginTop: 0 } : undefined}>
+          {tag}
+        </div>
       </div>
     </Link>
   )

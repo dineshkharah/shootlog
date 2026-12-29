@@ -8,7 +8,7 @@ import { balanceOf, needsPayment, num } from '../lib/booking.js'
 import { MONTHS_SHORT, formatDate, monthKey, rupees, todayStr } from '../lib/format.js'
 
 export default function Home() {
-  const { bookings } = useBookings()
+  const { bookings, prefs } = useBookings()
   const navigate = useNavigate()
   const today = todayStr()
   const thisMonth = monthKey(today)
@@ -67,6 +67,7 @@ export default function Home() {
         </Link>
       </div>
 
+      {!prefs.hideMoney && (
       <div className="money-strip">
         <div className="cell">
           <div className="value">{rupees(summary.earned)}</div>
@@ -81,6 +82,7 @@ export default function Home() {
           <div className="label">Shoots in {monthLabel}</div>
         </div>
       </div>
+      )}
 
       <MonthCalendar bookings={bookings} selected={selected} onSelect={setSelected} />
 
@@ -118,17 +120,22 @@ export default function Home() {
         </div>
       )}
 
-      <div className="section-title">
-        Needs payment {owedTotal > 0 && <span style={{ color: 'var(--danger)' }}>· {rupees(owedTotal)}</span>}
-      </div>
-      {owed.length === 0 ? (
-        <p className="empty">All settled up.</p>
-      ) : (
-        <div className="list">
-          {owed.map((booking) => (
-            <BookingRow key={booking.id} booking={booking} today={today} />
-          ))}
-        </div>
+      {!prefs.hideMoney && (
+        <>
+          <div className="section-title">
+            Needs payment{' '}
+            {owedTotal > 0 && <span style={{ color: 'var(--danger)' }}>· {rupees(owedTotal)}</span>}
+          </div>
+          {owed.length === 0 ? (
+            <p className="empty">All settled up.</p>
+          ) : (
+            <div className="list">
+              {owed.map((booking) => (
+                <BookingRow key={booking.id} booking={booking} today={today} />
+              ))}
+            </div>
+          )}
+        </>
       )}
     </div>
   )

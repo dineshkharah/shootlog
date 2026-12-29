@@ -5,7 +5,7 @@ import { balanceOf, num, totalOf } from '../lib/booking.js'
 import { formatMonth, formatMonthShort, monthKey, rupees, todayStr } from '../lib/format.js'
 
 export default function Money() {
-  const { bookings } = useBookings()
+  const { bookings, prefs, setPref } = useBookings()
   const [artist, setArtist] = useState('')
   const thisMonth = monthKey(todayStr())
 
@@ -47,6 +47,23 @@ export default function Money() {
     }),
     { earned: 0, pending: 0, shoots: 0 },
   )
+
+  if (prefs.hideMoney) {
+    return (
+      <div className="screen">
+        <TopBar title="Money" />
+        <div className="card" style={{ textAlign: 'center', padding: '28px 20px' }}>
+          <div style={{ fontWeight: 650, fontSize: 17 }}>Money is hidden</div>
+          <p className="hint" style={{ margin: '8px 0 18px' }}>
+            Every amount is switched off across the app. Nothing has been lost.
+          </p>
+          <button className="btn btn-primary" onClick={() => setPref('hideMoney', false)}>
+            Show money again
+          </button>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="screen">

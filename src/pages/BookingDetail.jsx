@@ -27,7 +27,7 @@ import { areaForVenue, areaNames, artistNames, venueNames } from '../lib/suggest
 export default function BookingDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { bookings, updateBooking, removeBooking } = useBookings()
+  const { bookings, updateBooking, removeBooking, prefs } = useBookings()
   const [editing, setEditing] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [confirmPaid, setConfirmPaid] = useState(false)
@@ -43,6 +43,7 @@ export default function BookingDetail() {
     )
   }
 
+  const hideMoney = prefs.hideMoney
   const total = totalOf(booking)
   const balance = balanceOf(booking)
   const paid = isFullyPaid(booking)
@@ -199,6 +200,8 @@ export default function BookingDetail() {
         )}
       </div>
 
+      {!hideMoney && (
+        <>
       <div className="card">
         <div className="card-head">
           <div className="card-title">Money</div>
@@ -267,6 +270,9 @@ export default function BookingDetail() {
         >
           Mark as paid {total > 0 ? `· ${rupees(balance)}` : ''}
         </button>
+      )}
+
+        </>
       )}
 
       <button className="btn btn-block" style={{ marginTop: 10 }} onClick={addToCalendar}>

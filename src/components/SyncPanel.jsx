@@ -14,6 +14,7 @@ export default function SyncPanel() {
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState(null)
   const [confirmOut, setConfirmOut] = useState(false)
+  const [draftName, setDraftName] = useState(null)
 
   if (!syncReady || !user) {
     return (
@@ -28,6 +29,21 @@ export default function SyncPanel() {
   }
 
   const name = accountName(user)
+  const nameShown = draftName === null ? name : draftName
+  const nameChanged = draftName !== null && draftName.trim() !== name
+
+  async function saveName() {
+    setBusy(true)
+    setNote(null)
+    const { error } = await supabase.auth.updateUser({ data: { name: (draftName || '').trim() } })
+    setBusy(false)
+    if (error) {
+      setNote({ bad: true, text: authMessage(error) })
+      return
+    }
+    setDraftName(null)
+    setNote({ bad: false, text: 'Name saved.' })
+  }
 
   async function signOut() {
     setConfirmOut(false)
@@ -63,12 +79,30 @@ export default function SyncPanel() {
         </span>
       </div>
 
-      {name && (
-        <div className="kv">
-          <span className="k">Name</span>
-          <span className="v">{name}</span>
-        </div>
-      )}
+      <div className="field" style={{ marginBottom: 14 }}>
+        <label htmlFor="sync-name">Name</label>
+        <input
+          id="sync-name"
+          className="input"
+          type="text"
+          autoComplete="name"
+          value={nameShown}
+          onChange={(event) => setDraftName(event.target.value)}
+          placeholder="John Doe"
+        />
+        {nameChanged && (
+          <button
+            type="button"
+            className="btn btn-primary btn-block"
+            style={{ marginTop: 10 }}
+            onClick={saveName}
+            disabled={busy}
+          >
+            Save name
+          </button>
+        )}
+      </div>
+
       <div className="kv">
         <span className="k">Signed in as</span>
         <span className="v">{user.email}</span>

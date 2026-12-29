@@ -1,9 +1,11 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import {
   loadBookings,
+  loadPrefs,
   loadSyncMeta,
   loadTombstones,
   saveBookings,
+  savePrefs,
   saveSyncMeta,
   saveTombstones,
 } from './lib/storage.js'
@@ -17,6 +19,7 @@ function stamp() {
 export function BookingsProvider({ children }) {
   const [bookings, setBookings] = useState(loadBookings)
   const [tombstones, setTombstones] = useState(loadTombstones)
+  const [prefs, setPrefs] = useState(loadPrefs)
   const [syncState, setSyncState] = useState(() => ({
     status: 'idle',
     lastSyncedAt: loadSyncMeta().lastSyncedAt || null,
@@ -35,12 +38,20 @@ export function BookingsProvider({ children }) {
     saveSyncMeta({ lastSyncedAt: syncState.lastSyncedAt })
   }, [syncState.lastSyncedAt])
 
+  useEffect(() => {
+    savePrefs(prefs)
+  }, [prefs])
+
   const value = useMemo(
     () => ({
       bookings,
       tombstones,
       syncState,
       setSyncState,
+      prefs,
+      setPref(key, value) {
+        setPrefs((prev) => ({ ...prev, [key]: value }))
+      },
       addBooking(booking) {
         setBookings((prev) => [...prev, { ...booking, updatedAt: stamp() }])
       },
@@ -71,7 +82,7 @@ export function BookingsProvider({ children }) {
         setTombstones(nextTombstones)
       },
     }),
-    [bookings, tombstones, syncState],
+    [bookings, tombstones, syncState, prefs],
   )
 
   return <BookingsContext.Provider value={value}>{children}</BookingsContext.Provider>

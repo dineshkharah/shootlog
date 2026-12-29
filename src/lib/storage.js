@@ -1,6 +1,7 @@
 const BOOKINGS_KEY = 'shootlog.bookings.v1'
 const TOMBSTONE_KEY = 'shootlog.deleted.v1'
 const SYNC_KEY = 'shootlog.sync.v1'
+const PREFS_KEY = 'shootlog.prefs.v1'
 
 function readJson(key, fallback) {
   try {
@@ -53,4 +54,14 @@ export function loadSyncMeta() {
 
 export function saveSyncMeta(meta) {
   return writeJson(SYNC_KEY, meta)
+}
+
+export function loadPrefs() {
+  const prefs = readJson(PREFS_KEY, {})
+  const safe = prefs && typeof prefs === 'object' ? prefs : {}
+  return { hideMoney: false, ...safe }
+}
+
+export function savePrefs(prefs) {
+  return writeJson(PREFS_KEY, prefs)
 }

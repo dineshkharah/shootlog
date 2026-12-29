@@ -1,11 +1,13 @@
 import { useState } from 'react'
+import { useBookings } from '../store.jsx'
 import { supabase } from '../lib/supabase.js'
 import { authMessage } from '../lib/authText.js'
 
 export default function SignIn() {
+  const { prefs, setPref } = useBookings()
   const [mode, setMode] = useState('in')
   const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(prefs.lastEmail || '')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -40,6 +42,7 @@ export default function SignIn() {
       setNote({ bad: true, text: authMessage(error) })
       return
     }
+    setPref('lastEmail', clean)
     if (making && !data?.session) {
       setMode('in')
       setPassword('')

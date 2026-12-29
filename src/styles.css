@@ -1276,3 +1276,78 @@ select.input {
 .booking-row .amount.red {
   color: var(--danger);
 }
+
+.splash {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text-faint);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.auth-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  padding: 36px 22px calc(36px + env(safe-area-inset-bottom));
+}
+
+.auth {
+  width: 100%;
+}
+
+.auth-head {
+  margin-bottom: 30px;
+}
+
+.auth-mark {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  margin: 0 0 10px;
+}
+
+.auth-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input.has-reveal {
+  padding-right: 72px;
+}
+
+.input-reveal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 50px;
+  padding: 0 15px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.auth-switch {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}

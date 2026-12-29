@@ -1,5 +1,6 @@
 import { HashRouter, Routes, Route } from 'react-router-dom'
 import { BookingsProvider } from './store.jsx'
+import AuthGate from './components/AuthGate.jsx'
 import BottomNav from './components/BottomNav.jsx'
 import SyncAgent from './components/SyncAgent.jsx'
 import Home from './pages/Home.jsx'
@@ -15,18 +16,20 @@ export default function App() {
     <BookingsProvider>
       <HashRouter>
         <SyncAgent />
-        <div className="app">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/bookings" element={<Bookings />} />
-            <Route path="/new" element={<NewBooking />} />
-            <Route path="/booking/:id" element={<BookingDetail />} />
-            <Route path="/money" element={<Money />} />
-            <Route path="/learnings" element={<Learnings />} />
-            <Route path="/settings" element={<Settings />} />
-          </Routes>
-          <BottomNav />
-        </div>
+        <AuthGate>
+          <div className="app">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/bookings" element={<Bookings />} />
+              <Route path="/new" element={<NewBooking />} />
+              <Route path="/booking/:id" element={<BookingDetail />} />
+              <Route path="/money" element={<Money />} />
+              <Route path="/learnings" element={<Learnings />} />
+              <Route path="/settings" element={<Settings />} />
+            </Routes>
+            <BottomNav />
+          </div>
+        </AuthGate>
       </HashRouter>
     </BookingsProvider>
   )

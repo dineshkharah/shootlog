@@ -1272,3 +1272,7 @@ select.input {
 .money-strip.alone {
   grid-template-columns: 1fr;
 }
+
+.booking-row .amount.red {
+  color: var(--danger);
+}

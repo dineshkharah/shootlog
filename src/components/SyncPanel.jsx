@@ -124,7 +124,7 @@ export default function SyncPanel() {
 
       <div className="btn-row">
         <button className="btn btn-block btn-primary" onClick={syncClicked} disabled={busy}>
-          <Icon name="download" size={18} />
+          <Icon name="sync" size={18} />
           Sync now
         </button>
         <button className="btn btn-block" onClick={() => setConfirmOut(true)} disabled={busy}>

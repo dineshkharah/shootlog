@@ -26,7 +26,11 @@ export function loadBookings() {
   const list = readJson(BOOKINGS_KEY, [])
   if (!Array.isArray(list)) return []
   const now = new Date().toISOString()
-  return list.map((booking) => (booking.updatedAt ? booking : { ...booking, updatedAt: now }))
+  return list.map((booking) => {
+    const fixed = booking.updatedAt ? booking : { ...booking, updatedAt: now }
+    if (Array.isArray(fixed.eventTypes)) return fixed
+    return { ...fixed, eventTypes: fixed.eventType ? [fixed.eventType] : [] }
+  })
 }
 
 export function saveBookings(bookings) {

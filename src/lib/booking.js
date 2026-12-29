@@ -32,7 +32,7 @@ export function makeBooking(values = {}) {
     updatedAt: new Date().toISOString(),
     brideName: '',
     artist: '',
-    eventType: 'Wedding',
+    eventTypes: ['Wedding'],
     date: '',
     callTime: '',
     venueName: '',
@@ -51,6 +51,22 @@ export function makeBooking(values = {}) {
     doDifferently: '',
     ...values,
   }
+}
+
+export function eventList(booking) {
+  if (Array.isArray(booking.eventTypes)) return booking.eventTypes
+  return booking.eventType ? [booking.eventType] : []
+}
+
+export function eventLabel(booking) {
+  const list = eventList(booking)
+  return list.length > 0 ? list.join(' + ') : 'No event'
+}
+
+export function toggleEvent(booking, type) {
+  const list = eventList(booking)
+  const next = list.includes(type) ? list.filter((t) => t !== type) : [...list, type]
+  return next.sort((a, b) => EVENT_TYPES.indexOf(a) - EVENT_TYPES.indexOf(b))
 }
 
 export function totalOf(b) {

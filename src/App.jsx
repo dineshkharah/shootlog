@@ -1,7 +1,6 @@
 import { HashRouter, Routes, Route } from 'react-router-dom'
 import { BookingsProvider } from './store.jsx'
 import BottomNav from './components/BottomNav.jsx'
-import AddButton from './components/AddButton.jsx'
 import SyncAgent from './components/SyncAgent.jsx'
 import Home from './pages/Home.jsx'
 import Bookings from './pages/Bookings.jsx'
@@ -26,7 +25,6 @@ export default function App() {
             <Route path="/learnings" element={<Learnings />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>
-          <AddButton />
           <BottomNav />
         </div>
       </HashRouter>

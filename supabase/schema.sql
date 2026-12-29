@@ -17,3 +17,10 @@ create policy "own rows only" on public.bookings
 
 create index if not exists bookings_user_updated_idx
   on public.bookings (user_id, updated_at desc);
+
+do $$
+begin
+  alter publication supabase_realtime add table public.bookings;
+exception
+  when duplicate_object then null;
+end $$;

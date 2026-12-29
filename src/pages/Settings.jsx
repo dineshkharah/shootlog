@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import TopBar from '../components/TopBar.jsx'
 import Icon from '../components/Icon.jsx'
 import SyncPanel from '../components/SyncPanel.jsx'
+import { useAccount } from '../components/AuthGate.jsx'
 import { useBookings } from '../store.jsx'
 import { emptyChecklist, makeBooking } from '../lib/booking.js'
 import { makeSampleBookings } from '../lib/sample.js'
@@ -11,6 +12,7 @@ import { todayStr } from '../lib/format.js'
 
 export default function Settings() {
   const { bookings, replaceAll, prefs, setPref } = useBookings()
+  const synced = Boolean(useAccount())
   const fileInput = useRef(null)
   const [flash, setFlash] = useState(null)
   const [confirmClear, setConfirmClear] = useState(false)
@@ -85,7 +87,9 @@ export default function Settings() {
       <div className="card">
         <div className="card-title">Backup</div>
         <p className="hint" style={{ margin: '0 0 12px' }}>
-          Everything lives on this phone only. The JSON file is your one safety net, so save it somewhere else now and then.
+          {synced
+            ? 'Your bookings live in this browser and in your account, so your devices keep each other up to date. The JSON file is the copy that needs neither, so save it somewhere else now and then.'
+            : 'Everything lives in this browser only. The JSON file is your one safety net, so save it somewhere else now and then.'}
         </p>
         <button className="setting-row" onClick={exportJson}>
           <span className="mark">
@@ -194,9 +198,11 @@ export default function Settings() {
       {flash && <div className={'flash' + (flash.bad ? ' bad' : '')}>{flash.text}</div>}
 
       <p className="about">
-        ShootLog keeps everything in this browser.
+        ShootLog reads and writes this browser first, so it works with no signal.
         <br />
-        Clearing site data wipes it, so keep a backup.
+        {synced
+          ? 'Your account holds the copy that travels between your devices.'
+          : 'Clearing site data wipes it, so keep a backup.'}
       </p>
     </div>
   )

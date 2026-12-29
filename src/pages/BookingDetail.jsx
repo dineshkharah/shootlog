@@ -127,7 +127,7 @@ export default function BookingDetail() {
                 value={booking.artist}
                 onChange={(v) => set({ artist: v })}
                 options={artistNames(bookings)}
-                placeholder="Makeup artist who booked you"
+                placeholder="Mary Doe"
               />
             </div>
             <div className="row-2">
@@ -150,7 +150,7 @@ export default function BookingDetail() {
                   if (area) set({ venueName: name, area })
                 }}
                 options={venueNames(bookings)}
-                placeholder="Place name"
+                placeholder="Hotel Grand"
               />
             </div>
             <div className="field">
@@ -159,7 +159,7 @@ export default function BookingDetail() {
                 value={booking.area}
                 onChange={(v) => set({ area: v })}
                 options={areaNames(bookings)}
-                placeholder="Where in town"
+                placeholder="Bandra West"
               />
             </div>
             <div className="field">
@@ -323,7 +323,7 @@ export default function BookingDetail() {
             style={{ minHeight: 70 }}
             value={booking.footageNote}
             onChange={(e) => set({ footageNote: e.target.value })}
-            placeholder="AirDrop, Google Drive link, pen drive"
+            placeholder="Google Drive link, sent on the night"
           />
         </div>
         <div className="field">
@@ -332,7 +332,7 @@ export default function BookingDetail() {
             className="input"
             value={booking.whatWorked}
             onChange={(e) => set({ whatWorked: e.target.value })}
-            placeholder="Keep doing this"
+            placeholder="Window light at four was perfect"
           />
         </div>
         <div className="field" style={{ marginBottom: 0 }}>
@@ -341,7 +341,7 @@ export default function BookingDetail() {
             className="input"
             value={booking.doDifferently}
             onChange={(e) => set({ doDifferently: e.target.value })}
-            placeholder="Fix this next shoot"
+            placeholder="Reach an hour earlier for the haldi"
           />
         </div>
       </div>

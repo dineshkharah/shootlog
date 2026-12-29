@@ -70,7 +70,7 @@ export default function NewBooking() {
           className="input"
           value={form.brideName}
           onChange={(e) => set('brideName', e.target.value)}
-          placeholder="Who is the bride"
+          placeholder="Jane Doe"
           autoComplete="off"
         />
         {tried && missingName && <p className="hint" style={{ color: 'var(--danger)' }}>Please add a name.</p>}
@@ -107,7 +107,7 @@ export default function NewBooking() {
           value={form.artist}
           onChange={(v) => set('artist', v)}
           options={artistNames(bookings)}
-          placeholder="Makeup artist who booked you"
+          placeholder="Mary Doe"
         />
       </div>
 
@@ -135,7 +135,7 @@ export default function NewBooking() {
           onChange={(v) => set('venueName', v)}
           onPick={pickVenue}
           options={venueNames(bookings)}
-          placeholder="Place name"
+          placeholder="Hotel Grand"
         />
       </div>
 
@@ -146,7 +146,7 @@ export default function NewBooking() {
           value={form.area}
           onChange={(v) => set('area', v)}
           options={areaNames(bookings)}
-          placeholder="Where in town"
+          placeholder="Bandra West"
         />
       </div>
 

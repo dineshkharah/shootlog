@@ -69,7 +69,7 @@ export default function SignIn() {
               autoComplete="name"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="What the app should call you"
+              placeholder="John Doe"
             />
           </div>
         )}
@@ -87,7 +87,7 @@ export default function SignIn() {
             spellCheck={false}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="you@example.com"
+            placeholder="john@example.com"
           />
         </div>
 

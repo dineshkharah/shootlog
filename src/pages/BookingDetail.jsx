@@ -4,6 +4,7 @@ import TopBar from '../components/TopBar.jsx'
 import Icon from '../components/Icon.jsx'
 import SuggestInput from '../components/SuggestInput.jsx'
 import Confirm from '../components/Confirm.jsx'
+import RemindSheet from '../components/RemindSheet.jsx'
 import { useBookings } from '../store.jsx'
 import {
   CHECKLIST,
@@ -31,6 +32,7 @@ export default function BookingDetail() {
   const [editing, setEditing] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [confirmPaid, setConfirmPaid] = useState(false)
+  const [remindOpen, setRemindOpen] = useState(false)
 
   const booking = bookings.find((b) => b.id === id)
 
@@ -263,13 +265,25 @@ export default function BookingDetail() {
           <span>Paid in full</span>
         </div>
       ) : (
-        <button
-          className="btn btn-primary btn-block"
-          style={{ marginTop: 14 }}
-          onClick={() => setConfirmPaid(true)}
-        >
-          Mark as paid {total > 0 ? `· ${rupees(balance)}` : ''}
-        </button>
+        <>
+          <button
+            className="btn btn-primary btn-block"
+            style={{ marginTop: 14 }}
+            onClick={() => setConfirmPaid(true)}
+          >
+            Mark as paid {total > 0 ? `· ${rupees(balance)}` : ''}
+          </button>
+          {balance > 0 && booking.status !== 'Cancelled' && (
+            <button
+              className="btn btn-block"
+              style={{ marginTop: 10 }}
+              onClick={() => setRemindOpen(true)}
+            >
+              <Icon name="notes" size={18} />
+              Nudge about the balance
+            </button>
+          )}
+        </>
       )}
 
         </>
@@ -331,6 +345,8 @@ export default function BookingDetail() {
           />
         </div>
       </div>
+
+      <RemindSheet open={remindOpen} booking={booking} onClose={() => setRemindOpen(false)} />
 
       <Confirm
         open={confirmPaid}

@@ -4,6 +4,7 @@ import { authMessage } from '../lib/authText.js'
 
 export default function SignIn() {
   const [mode, setMode] = useState('in')
+  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
@@ -28,7 +29,11 @@ export default function SignIn() {
     setBusy(true)
     setNote(null)
     const { data, error } = making
-      ? await supabase.auth.signUp({ email: clean, password })
+      ? await supabase.auth.signUp({
+          email: clean,
+          password,
+          options: { data: { name: name.trim() } },
+        })
       : await supabase.auth.signInWithPassword({ email: clean, password })
     setBusy(false)
     if (error) {
@@ -53,6 +58,21 @@ export default function SignIn() {
               : 'Sign in to get your bookings on this device.'}
           </p>
         </div>
+
+        {making && (
+          <div className="field">
+            <label htmlFor="auth-name">Your name</label>
+            <input
+              id="auth-name"
+              className="input"
+              type="text"
+              autoComplete="name"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="What the app should call you"
+            />
+          </div>
+        )}
 
         <div className="field">
           <label htmlFor="auth-email">Email</label>

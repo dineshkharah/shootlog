@@ -10,7 +10,7 @@ import { downloadFile } from '../lib/download.js'
 import { todayStr } from '../lib/format.js'
 
 export default function Settings() {
-  const { bookings, replaceAll } = useBookings()
+  const { bookings, replaceAll, prefs, setPref } = useBookings()
   const fileInput = useRef(null)
   const [flash, setFlash] = useState(null)
   const [confirmClear, setConfirmClear] = useState(false)
@@ -169,6 +169,26 @@ export default function Settings() {
             <Icon name="right" size={18} />
           </button>
         )}
+      </div>
+
+      <div className="card">
+        <div className="card-title">Privacy</div>
+        <button
+          className="setting-row"
+          onClick={() => setPref('hideMoney', !prefs.hideMoney)}
+          aria-pressed={prefs.hideMoney}
+        >
+          <span className="what">
+            <div className="title">Hide money</div>
+            <div className="sub">
+              Takes every amount out of the app, so nothing shows if someone looks over your
+              shoulder. The numbers are kept, not deleted.
+            </div>
+          </span>
+          <span className={'switch' + (prefs.hideMoney ? ' on' : '')}>
+            <span className="knob" />
+          </span>
+        </button>
       </div>
 
       {flash && <div className={'flash' + (flash.bad ? ' bad' : '')}>{flash.text}</div>}

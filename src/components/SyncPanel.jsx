@@ -108,10 +108,6 @@ export default function SyncPanel() {
         <span className="v">{user.email}</span>
       </div>
       <div className="kv">
-        <span className="k">Keeps itself in step</span>
-        <span className="v">On open, on change, on return</span>
-      </div>
-      <div className="kv">
         <span className="k">Last synced</span>
         <span className={'v' + (store.syncState.lastSyncedAt ? '' : ' muted')}>
           {store.syncState.lastSyncedAt

@@ -3,7 +3,7 @@ import TopBar from '../components/TopBar.jsx'
 import Icon from '../components/Icon.jsx'
 import BookingRow from '../components/BookingRow.jsx'
 import { useBookings } from '../store.jsx'
-import { PAY_STATUSES, STATUSES } from '../lib/booking.js'
+import { PAY_STATUSES, STATUSES, eventLabel } from '../lib/booking.js'
 import { formatMonth, monthKey, todayStr } from '../lib/format.js'
 
 export default function Bookings() {
@@ -40,7 +40,7 @@ export default function Bookings() {
       if (artist && b.artist !== artist) return false
       if (month && monthKey(b.date) !== month) return false
       if (!text) return true
-      const haystack = [b.brideName, b.artist, b.venueName, b.area, b.eventType]
+      const haystack = [b.brideName, b.artist, b.venueName, b.area, eventLabel(b)]
         .filter(Boolean)
         .join(' ')
         .toLowerCase()

@@ -10,9 +10,12 @@ import {
   PAY_METHODS,
   STATUSES,
   balanceOf,
+  eventLabel,
+  eventList,
   isFullyPaid,
   num,
   payStatusFor,
+  toggleEvent,
   totalOf,
 } from '../lib/booking.js'
 import { formatFullDate, formatTime, rupees, todayStr } from '../lib/format.js'
@@ -98,7 +101,7 @@ export default function BookingDetail() {
           {booking.callTime ? ` at ${formatTime(booking.callTime)}` : ''}
         </div>
         <div className="tags">
-          <span className="pill">{booking.eventType}</span>
+          <span className="pill">{eventLabel(booking)}</span>
           <span className={'pill' + statusTone(booking.status)}>{booking.status}</span>
           {booking.artist && <span className="pill">{booking.artist}</span>}
         </div>
@@ -154,13 +157,13 @@ export default function BookingDetail() {
               />
             </div>
             <div className="field">
-              <span className="field-label">Event</span>
+              <span className="field-label">Event, pick as many as apply</span>
               <div className="chips">
                 {EVENT_TYPES.map((type) => (
                   <button
                     key={type}
-                    className={'chip' + (booking.eventType === type ? ' on' : '')}
-                    onClick={() => set({ eventType: type })}
+                    className={'chip' + (eventList(booking).includes(type) ? ' on' : '')}
+                    onClick={() => set({ eventTypes: toggleEvent(booking, type) })}
                   >
                     {type}
                   </button>
@@ -185,7 +188,7 @@ export default function BookingDetail() {
         ) : (
           <>
             <Row k="Artist" v={booking.artist} />
-            <Row k="Event" v={booking.eventType} />
+            <Row k="Event" v={eventLabel(booking)} />
             <Row k="Call time" v={formatTime(booking.callTime)} />
             <Row k="Venue" v={booking.venueName} />
             <Row k="Area" v={booking.area} />

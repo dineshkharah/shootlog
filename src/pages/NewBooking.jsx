@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import TopBar from '../components/TopBar.jsx'
 import SuggestInput from '../components/SuggestInput.jsx'
 import { useBookings } from '../store.jsx'
-import { EVENT_TYPES, STATUSES, makeBooking, num } from '../lib/booking.js'
+import { EVENT_TYPES, STATUSES, eventList, makeBooking, num, toggleEvent } from '../lib/booking.js'
 import { rupees } from '../lib/format.js'
 import { areaForVenue, areaNames, artistNames, venueNames } from '../lib/suggest.js'
 
@@ -17,7 +17,7 @@ export default function NewBooking() {
     date: params.get('date') || '',
     callTime: '',
     artist: '',
-    eventType: 'Wedding',
+    eventTypes: ['Wedding'],
     venueName: '',
     area: '',
     status: 'Enquiry',
@@ -112,14 +112,14 @@ export default function NewBooking() {
       </div>
 
       <div className="field">
-        <span className="field-label">Event</span>
+        <span className="field-label">Event, pick as many as apply</span>
         <div className="chips">
           {EVENT_TYPES.map((type) => (
             <button
               key={type}
               type="button"
-              className={'chip' + (form.eventType === type ? ' on' : '')}
-              onClick={() => set('eventType', type)}
+              className={'chip' + (eventList(form).includes(type) ? ' on' : '')}
+              onClick={() => set('eventTypes', toggleEvent(form, type))}
             >
               {type}
             </button>

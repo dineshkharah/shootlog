@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { balanceOf, dotState, totalOf } from '../lib/booking.js'
+import { balanceOf, dotState, eventLabel, totalOf } from '../lib/booking.js'
 import { countdown, formatDate, formatTime, rupees } from '../lib/format.js'
 
 export default function BookingRow({ booking, today, show = 'date' }) {
@@ -10,7 +10,7 @@ export default function BookingRow({ booking, today, show = 'date' }) {
 
   const meta = [
     show === 'date' ? formatDate(booking.date) : null,
-    booking.eventType,
+    eventLabel(booking),
     formatTime(booking.callTime),
     place,
   ]

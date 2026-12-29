@@ -1,9 +1,9 @@
-import { CHECKLIST, balanceOf, totalOf } from './booking.js'
+import { CHECKLIST, balanceOf, eventLabel, totalOf } from './booking.js'
 
 const COLUMNS = [
   ['Bride', (b) => b.brideName],
   ['Artist', (b) => b.artist],
-  ['Event', (b) => b.eventType],
+  ['Event', (b) => eventLabel(b)],
   ['Date', (b) => b.date],
   ['Call time', (b) => b.callTime],
   ['Venue', (b) => b.venueName],

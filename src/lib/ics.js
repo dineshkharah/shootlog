@@ -1,3 +1,5 @@
+import { eventLabel } from './booking.js'
+
 function pad(n) {
   return String(n).padStart(2, '0')
 }
@@ -43,7 +45,7 @@ export function bookingToIcs(booking) {
   const start = new Date(y, m - 1, d, startH || 0, startM || 0)
   const end = new Date(start.getTime() + 3 * 60 * 60 * 1000)
 
-  const title = `Shoot \u2014 ${booking.brideName || 'Booking'} (${booking.eventType || 'Shoot'})`
+  const title = `Shoot \u2014 ${booking.brideName || 'Booking'} (${eventLabel(booking)})`
   const place = [booking.venueName, booking.area].filter(Boolean).join(', ')
   const notes = [
     booking.artist ? `Artist: ${booking.artist}` : '',

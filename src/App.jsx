@@ -1,6 +1,7 @@
 import { HashRouter, Routes, Route } from 'react-router-dom'
 import { BookingsProvider } from './store.jsx'
 import BottomNav from './components/BottomNav.jsx'
+import SyncAgent from './components/SyncAgent.jsx'
 import Home from './pages/Home.jsx'
 import Bookings from './pages/Bookings.jsx'
 import NewBooking from './pages/NewBooking.jsx'
@@ -13,6 +14,7 @@ export default function App() {
   return (
     <BookingsProvider>
       <HashRouter>
+        <SyncAgent />
         <div className="app">
           <Routes>
             <Route path="/" element={<Home />} />

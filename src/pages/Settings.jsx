@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import TopBar from '../components/TopBar.jsx'
 import Icon from '../components/Icon.jsx'
+import SyncPanel from '../components/SyncPanel.jsx'
 import { useBookings } from '../store.jsx'
 import { emptyChecklist, makeBooking } from '../lib/booking.js'
 import { makeSampleBookings } from '../lib/sample.js'
@@ -78,6 +79,8 @@ export default function Settings() {
   return (
     <div className="screen">
       <TopBar title="Settings" back />
+
+      <SyncPanel />
 
       <div className="card">
         <div className="card-title">Backup</div>

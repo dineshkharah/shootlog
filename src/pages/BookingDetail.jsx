@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import TopBar from '../components/TopBar.jsx'
 import Icon from '../components/Icon.jsx'
+import SuggestInput from '../components/SuggestInput.jsx'
 import { useBookings } from '../store.jsx'
 import {
   CHECKLIST,
@@ -17,6 +18,7 @@ import {
 import { formatFullDate, formatTime, rupees, todayStr } from '../lib/format.js'
 import { bookingToIcs } from '../lib/ics.js'
 import { downloadFile, safeFileName } from '../lib/download.js'
+import { areaForVenue, areaNames, artistNames, venueNames } from '../lib/suggest.js'
 
 export default function BookingDetail() {
   const { id } = useParams()
@@ -112,7 +114,12 @@ export default function BookingDetail() {
             </div>
             <div className="field">
               <label>Artist</label>
-              <input className="input" value={booking.artist} onChange={(e) => set({ artist: e.target.value })} />
+              <SuggestInput
+                value={booking.artist}
+                onChange={(v) => set({ artist: v })}
+                options={artistNames(bookings)}
+                placeholder="Makeup artist who booked you"
+              />
             </div>
             <div className="row-2">
               <div className="field">
@@ -126,11 +133,25 @@ export default function BookingDetail() {
             </div>
             <div className="field">
               <label>Venue</label>
-              <input className="input" value={booking.venueName} onChange={(e) => set({ venueName: e.target.value })} />
+              <SuggestInput
+                value={booking.venueName}
+                onChange={(v) => set({ venueName: v })}
+                onPick={(name) => {
+                  const area = areaForVenue(bookings, name)
+                  if (area) set({ venueName: name, area })
+                }}
+                options={venueNames(bookings)}
+                placeholder="Place name"
+              />
             </div>
             <div className="field">
               <label>Area or city</label>
-              <input className="input" value={booking.area} onChange={(e) => set({ area: e.target.value })} />
+              <SuggestInput
+                value={booking.area}
+                onChange={(v) => set({ area: v })}
+                options={areaNames(bookings)}
+                placeholder="Where in town"
+              />
             </div>
             <div className="field">
               <span className="field-label">Event</span>

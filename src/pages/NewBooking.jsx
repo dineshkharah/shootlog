@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import TopBar from '../components/TopBar.jsx'
+import SuggestInput from '../components/SuggestInput.jsx'
 import { useBookings } from '../store.jsx'
 import { EVENT_TYPES, STATUSES, makeBooking, num } from '../lib/booking.js'
 import { rupees } from '../lib/format.js'
+import { areaForVenue, areaNames, artistNames, venueNames } from '../lib/suggest.js'
 
 export default function NewBooking() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const { addBooking } = useBookings()
+  const { addBooking, bookings } = useBookings()
 
   const [form, setForm] = useState({
     brideName: '',
@@ -27,6 +29,11 @@ export default function NewBooking() {
 
   function set(key, value) {
     setForm((prev) => ({ ...prev, [key]: value }))
+  }
+
+  function pickVenue(name) {
+    const area = areaForVenue(bookings, name)
+    if (area) setForm((prev) => ({ ...prev, venueName: name, area }))
   }
 
   const total = num(form.fee) + num(form.travel) + num(form.food)
@@ -95,13 +102,12 @@ export default function NewBooking() {
 
       <div className="field">
         <label htmlFor="artist">Artist</label>
-        <input
+        <SuggestInput
           id="artist"
-          className="input"
           value={form.artist}
-          onChange={(e) => set('artist', e.target.value)}
+          onChange={(v) => set('artist', v)}
+          options={artistNames(bookings)}
           placeholder="Makeup artist who booked you"
-          autoComplete="off"
         />
       </div>
 
@@ -123,25 +129,24 @@ export default function NewBooking() {
 
       <div className="field">
         <label htmlFor="venueName">Venue</label>
-        <input
+        <SuggestInput
           id="venueName"
-          className="input"
           value={form.venueName}
-          onChange={(e) => set('venueName', e.target.value)}
+          onChange={(v) => set('venueName', v)}
+          onPick={pickVenue}
+          options={venueNames(bookings)}
           placeholder="Place name"
-          autoComplete="off"
         />
       </div>
 
       <div className="field">
         <label htmlFor="area">Area or city</label>
-        <input
+        <SuggestInput
           id="area"
-          className="input"
           value={form.area}
-          onChange={(e) => set('area', e.target.value)}
+          onChange={(v) => set('area', v)}
+          options={areaNames(bookings)}
           placeholder="Where in town"
-          autoComplete="off"
         />
       </div>
 

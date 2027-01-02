@@ -1,4 +1,4 @@
-const CACHE = 'shootlog-v1'
+const CACHE = 'shootlog-v2'
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -19,7 +19,12 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const request = event.request
   if (request.method !== 'GET') return
-  if (new URL(request.url).origin !== self.location.origin) return
+  const url = new URL(request.url)
+  if (url.origin !== self.location.origin) return
+
+  // the manifest always comes from the network. cached, it can pin a stale icon
+  // on the home screen that no amount of redeploying will shift.
+  if (url.pathname.endsWith('.webmanifest')) return
 
   if (request.mode === 'navigate') {
     event.respondWith(
